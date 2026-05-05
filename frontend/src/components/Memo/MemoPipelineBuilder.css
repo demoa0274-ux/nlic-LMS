@@ -1,0 +1,394 @@
+/* ═══════════════════════════════════════════════════════════════
+   MemoPipelineBuilder.css — Approval Workflow Builder
+   Theme: Formal Corporate · White Background · Blue/Green/Red
+   ═══════════════════════════════════════════════════════════════ */
+
+.memo-pipeline {
+  color: var(--text, #1a1a2e);
+  font-family: var(--font-body, 'Source Sans 3', 'Helvetica Neue', sans-serif);
+}
+
+/* ── Header ────────────────────────────────────────────────────── */
+.pipeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--border-2, #e5e7eb);
+  flex-wrap: wrap;
+}
+
+.pipeline-kicker {
+  display: block;
+  color: var(--red, #b91c1c);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.pipeline-header h2 {
+  font-family: var(--font-display, 'Times New Roman', Georgia, serif);
+  font-size: 17px;
+  font-weight: normal;
+  margin: 0 0 3px;
+  color: var(--navy, #0f1e3d);
+}
+
+.pipeline-header > div > p {
+  color: var(--muted, #6b7280);
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── Summary Pills ─────────────────────────────────────────────── */
+.pipeline-summary {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.pipeline-summary span {
+  padding: 4px 10px;
+  border-radius: var(--radius-xs, 4px);
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--blue-light, #e8edf8);
+  color: var(--blue, #1a3a8f);
+  border: 1px solid rgba(26,58,143,0.15);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Grid ──────────────────────────────────────────────────────── */
+.pipeline-grid {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.85fr) minmax(300px, 1.15fr);
+  gap: 14px;
+}
+
+/* ── Card ──────────────────────────────────────────────────────── */
+.pipeline-card {
+  background: var(--surface-2, #f9fafb);
+  border: 1px solid var(--border-2, #e5e7eb);
+  border-radius: var(--radius-md, 8px);
+  padding: 16px;
+}
+
+.pipeline-card h3 {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted, #6b7280);
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-2, #e5e7eb);
+  font-family: var(--font-body, sans-serif);
+}
+
+/* ── Role Toggle ───────────────────────────────────────────────── */
+.role-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  margin-bottom: 10px;
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #d1d5db);
+  border-radius: var(--radius-sm, 6px);
+  padding: 3px;
+}
+
+.role-toggle button {
+  border: none;
+  background: transparent;
+  color: var(--muted, #6b7280);
+  border-radius: 4px;
+  padding: 7px 10px;
+  font: 700 11.5px var(--font-body, sans-serif);
+  cursor: pointer;
+  transition: all 0.14s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.role-toggle button:hover {
+  color: var(--navy, #0f1e3d);
+  background: var(--surface-3, #f3f4f6);
+}
+
+.role-toggle button.active {
+  background: var(--blue, #1a3a8f);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(26,58,143,0.20);
+}
+
+/* ── User Search ───────────────────────────────────────────────── */
+.user-search {
+  width: 100%;
+  border: 1.5px solid var(--border, #d1d5db);
+  border-radius: var(--radius-sm, 6px);
+  padding: 8px 12px;
+  outline: none;
+  font: 400 13px var(--font-body, sans-serif);
+  background: var(--surface, #fff);
+  color: var(--text, #1a1a2e);
+  margin-bottom: 10px;
+  transition: all 0.14s ease;
+}
+
+.user-search:focus {
+  border-color: var(--blue-mid, #2d5bc4);
+  box-shadow: 0 0 0 3px rgba(26,58,143,0.08);
+}
+
+.user-search::placeholder { color: var(--muted-2, #9ca3af); }
+
+/* ── User Results ──────────────────────────────────────────────── */
+.user-results {
+  display: grid;
+  gap: 4px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.user-results::-webkit-scrollbar { width: 4px; }
+.user-results::-webkit-scrollbar-track { background: transparent; }
+.user-results::-webkit-scrollbar-thumb {
+  background: var(--border, #d1d5db);
+  border-radius: 10px;
+}
+
+.user-result {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  border: 1px solid var(--border-2, #e5e7eb);
+  background: var(--surface, #fff);
+  border-radius: var(--radius-sm, 6px);
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  font: inherit;
+  width: 100%;
+}
+
+.user-result:hover:not(:disabled) {
+  border-color: var(--blue-mid, #2d5bc4);
+  background: var(--blue-light, #e8edf8);
+}
+
+/* ── Avatar ────────────────────────────────────────────────────── */
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm, 6px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy, #0f1e3d);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  font-family: var(--font-body, sans-serif);
+  letter-spacing: 0.03em;
+}
+
+.user-result strong,
+.step-main strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy, #0f1e3d);
+}
+
+.user-result small,
+.step-main small {
+  display: block;
+  color: var(--muted, #6b7280);
+  font-size: 11px;
+  margin-top: 1px;
+}
+
+.pipeline-added-pill {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--green, #15803d);
+  background: var(--green-light, #f0fdf4);
+  padding: 2px 7px;
+  border-radius: var(--radius-xs, 4px);
+  flex-shrink: 0;
+  border: 1px solid rgba(21,128,61,0.15);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ── Pipeline List ─────────────────────────────────────────────── */
+.pipeline-list {
+  display: grid;
+  gap: 6px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.pipeline-list::-webkit-scrollbar { width: 4px; }
+.pipeline-list::-webkit-scrollbar-track { background: transparent; }
+.pipeline-list::-webkit-scrollbar-thumb {
+  background: var(--border, #d1d5db);
+  border-radius: 10px;
+}
+
+/* ── Pipeline Step ─────────────────────────────────────────────── */
+.pipeline-step {
+  display: grid;
+  grid-template-columns: 26px 1fr 100px 26px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border-2, #e5e7eb);
+  background: var(--surface, #fff);
+  border-radius: var(--radius-sm, 6px);
+  padding: 8px 10px;
+  cursor: grab;
+  transition: all 0.14s ease;
+  user-select: none;
+}
+
+.pipeline-step:hover {
+  border-color: var(--border, #d1d5db);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.pipeline-step:active { cursor: grabbing; }
+
+/* ── Step Order Badge ──────────────────────────────────────────── */
+.step-order {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-xs, 4px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: var(--blue, #1a3a8f);
+  font-weight: 800;
+  font-size: 11px;
+  flex-shrink: 0;
+  font-family: var(--font-body, sans-serif);
+}
+
+/* ── Step Select ───────────────────────────────────────────────── */
+.pipeline-step select {
+  border: 1px solid var(--border, #d1d5db);
+  border-radius: var(--radius-sm, 6px);
+  padding: 5px 8px;
+  font: 600 11px var(--font-body, sans-serif);
+  background: var(--surface-3, #f3f4f6);
+  color: var(--navy, #0f1e3d);
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ── Remove Button ─────────────────────────────────────────────── */
+.remove-step {
+  border: 1px solid var(--border-2, #e5e7eb);
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm, 6px);
+  color: var(--red, #b91c1c);
+  background: var(--red-light, #fef2f2);
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  flex-shrink: 0;
+}
+
+.remove-step:hover {
+  background: var(--red, #b91c1c);
+  color: white;
+  border-color: var(--red, #b91c1c);
+}
+
+/* ── Empty State ───────────────────────────────────────────────── */
+.empty-state {
+  padding: 14px;
+  border-radius: var(--radius-sm, 6px);
+  background: var(--surface, #fff);
+  color: var(--muted, #6b7280);
+  font-size: 12.5px;
+  text-align: center;
+  border: 1px dashed var(--border, #d1d5db);
+}
+
+.empty-state.large {
+  padding: 28px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.5;
+}
+
+.empty-state small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted-2, #9ca3af);
+}
+
+/* ── Validation Messages ───────────────────────────────────────── */
+.pipeline-error {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm, 6px);
+  background: var(--red-light, #fef2f2);
+  color: var(--red, #b91c1c);
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid rgba(185,28,28,0.15);
+  border-left: 3px solid var(--red, #b91c1c);
+}
+
+.pipeline-valid {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm, 6px);
+  background: var(--green-light, #f0fdf4);
+  color: var(--green, #15803d);
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid rgba(21,128,61,0.15);
+  border-left: 3px solid var(--green, #15803d);
+}
+
+.pipeline-drag-hint {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--muted-2, #9ca3af);
+  text-align: center;
+  font-weight: 500;
+}
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .pipeline-grid { grid-template-columns: 1fr; }
+  .pipeline-header { display: grid; }
+}
+
+@media (max-width: 520px) {
+  .pipeline-step { grid-template-columns: 26px 1fr 26px; }
+  .pipeline-step select { display: none; }
+}
